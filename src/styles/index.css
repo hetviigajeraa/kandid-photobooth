@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-blush: #f9cfd9;
+  --color-rose: #f5b9c7;
+  --color-red: #a11516;
+  --color-muted-rose: #e9a9b7;
+  --color-pale: #fce8ec;
+  --color-warm: #fff7f5;
+  --color-ink: #292323;
+  --color-charcoal: #514747;
+
+  --font-script: 'Pinyon Script', cursive;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-warm); color: var(--color-ink); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 450; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; font-variation-settings: 'SOFT' 60; }
+  ::selection { background: var(--color-red); color: var(--color-warm); }
+  :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  .section { padding-block: clamp(4.5rem, 10vw, 9rem); }
+  .script { font-family: var(--font-script); color: var(--color-red); line-height: 1; font-size: clamp(2rem, 4vw, 3.25rem); }
+  .eyebrow { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-red); }
+  .h-xl { font-size: clamp(2.7rem, 7.4vw, 6.5rem); }
+  .h-lg { font-size: clamp(2.25rem, 5.2vw, 4.5rem); }
+  .h-md { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+  .lead { font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.7; color: var(--color-charcoal); max-width: 36rem; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.1rem; padding: .8rem 1.6rem; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; border: 1.5px solid var(--color-red); transition: background-color .3s, color .3s, box-shadow .2s, transform .2s; text-align: center; }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn:disabled { opacity: .45; }
+  .btn-primary { background: var(--color-red); color: var(--color-warm); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-ink); border-color: var(--color-ink); }
+  .btn-outline { color: var(--color-red); }
+  .btn-outline:hover:not(:disabled) { background: var(--color-red); color: var(--color-warm); }
+  .btn-cream { background: var(--color-warm); border-color: var(--color-warm); color: var(--color-red); }
+  .btn-cream:hover:not(:disabled) { background: transparent; color: var(--color-warm); }
+
+  /* Soft-pink neumorphism: used for controls only */
+  .neu { background: var(--neu); box-shadow: 7px 7px 16px var(--neu-shadow), -7px -7px 16px rgb(255 255 255 / .85); }
+  .neu-inset { background: var(--neu-in); box-shadow: inset 5px 5px 11px var(--neu-shadow), inset -5px -5px 11px rgb(255 255 255 / .8); }
+  .neu-btn { background: var(--neu); color: var(--color-ink); border: 1px solid rgb(255 255 255 / .55); box-shadow: 4px 4px 10px var(--neu-shadow), -4px -4px 10px rgb(255 255 255 / .85); transition: box-shadow .18s, transform .18s, color .18s; }
+  .neu-btn:hover:not(:disabled) { color: var(--color-red); transform: translateY(-1px); }
+  .neu-btn:active:not(:disabled), .neu-btn[aria-pressed='true'] { color: var(--color-red); transform: none; box-shadow: inset 3px 3px 7px var(--neu-shadow), inset -3px -3px 7px rgb(255 255 255 / .75); }
+  .neu-btn[aria-pressed='true'] { border-color: var(--color-red); }
+  .neu-btn:disabled { opacity: .45; box-shadow: none; }
+
+  .field { width: 100%; background: #fff; border: 1px solid var(--color-muted-rose); border-radius: .75rem; padding: .85rem 1rem; font-size: 1rem; color: var(--color-ink); transition: border-color .2s, box-shadow .2s; }
+  .field:focus { border-color: var(--color-red); box-shadow: 0 0 0 3px rgb(161 21 22 / .12); outline: none; }
+  .field[aria-invalid='true'] { border-color: var(--color-red); background: var(--color-pale); }
+
+  .strip { background: #fff; padding: 6% 6% 3%; box-shadow: 0 22px 45px -18px rgb(110 30 45 / .45); }
+  .paper { background-image: radial-gradient(color-mix(in srgb, var(--color-red) 9%, transparent) 1px, transparent 1px); background-size: 14px 14px; }
+
+  /* thin candy-cane line along the top during Christmas */
+  .candy-stripe { position: fixed; inset: 0 0 auto; height: 6px; z-index: 60; pointer-events: none; background: repeating-linear-gradient(-45deg, #a11516 0 10px, #fff7f5 10px 20px); }
+
+  /* scalloped edge, echoing the logo's frame */
+  .scallop { height: 18px; width: 100%; background: radial-gradient(circle at 18px 0, var(--scallop, var(--color-blush)) 17px, transparent 18px) repeat-x; background-size: 36px 18px; margin-bottom: -18px; position: relative; z-index: 2; pointer-events: none; }
+}
+
+@keyframes float { 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
+@keyframes twinkle { 50% { transform: scale(.55) rotate(25deg); opacity: .55; } }
+.float { transform: rotate(var(--r, 0deg)); animation: float 7s ease-in-out infinite; }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
+
+/* Seasonal themes (see src/data/seasons.ts) */
+
+.particle { position: absolute; top: -5vh; line-height: 1; animation: fall linear infinite; }
+.particle-rise { animation-name: rise; }
+.particle-snow { color: #fff; text-shadow: 0 0 2px #7f93bd, 0 0 6px rgb(110 130 180 / .8); }
+.particle-hearts { color: #a11516; }
+.particle-petals { color: #d9788f; }
+.particle-sunshine { color: #d99a2b; }
+.particle-leaves { color: #a9521f; }
+@keyframes fall { to { transform: translate(var(--sway), 112vh) rotate(300deg); } }
+@keyframes rise { from { transform: translate(0, 112vh); } to { transform: translate(var(--sway), -4vh); } }
+.twinkle-bulb { animation: bulb 2.2s ease-in-out infinite; }
+@keyframes bulb { 50% { opacity: .45; } }
+
+.particle-rain { width: 1.5px; height: 1.1em; border-radius: 2px; background: linear-gradient(transparent, var(--drop, #7fb0e6)); animation-name: rain; }
+@keyframes rain { from { transform: translate(0, 0) rotate(12deg); } to { transform: translate(-24vh, 112vh) rotate(12deg); } }
+
+:root {
+  --neu: color-mix(in srgb, var(--color-blush) 78%, white);
+  --neu-in: color-mix(in srgb, var(--color-blush) 92%, var(--color-red) 3%);
+  --neu-shadow: color-mix(in srgb, var(--color-red) 24%, transparent);
+}
+
+
+.sway { animation: sway 6s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+@keyframes sway { 50% { transform: rotate(5deg); } }
+.particle-confetti { width: .45em; height: .8em; background: var(--drop); }
+.firework { animation: firework 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes firework { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
