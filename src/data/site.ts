@@ -1,9 +1,9 @@
 import type { PhotoKey } from './images'
 
 export const business = {
-  email: 'hello@kandidphotobooth.com',
+  email: 'kandidphotobooth11@gmail.com',
   phone: '+91 9372129762',
-  instagram: 'The Kandid Photobooth',
+  instagram: '@kandid.photobooth',
   area: 'Mumbai · serving Maharashtra & Gujarat',
   hours: 'Availability confirmed within 24 hours',
 }
