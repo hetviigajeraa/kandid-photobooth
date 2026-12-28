@@ -1,5 +1,7 @@
 # The Kandid Photobooth
 
+[![checks](https://github.com/hetviigajeraa/kandid-photobooth/actions/workflows/checks.yml/badge.svg)](https://github.com/hetviigajeraa/kandid-photobooth/actions/workflows/checks.yml)
+
 The website of an event photobooth business: what the booth does, what it costs, and a four-step booking enquiry.
 
 **Client project** · [Live site](https://kandid-photobooth.pages.dev/)
